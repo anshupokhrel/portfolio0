@@ -1,0 +1,1164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anshu Dev | Portfolio</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #efeee9;
+    color: #111;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.page {
+    width: 94%;
+    max-width: 1240px;
+    margin: 20px auto;
+    border: 3px solid black;
+    background: #fafafa;
+}
+
+/* NAVIGATION */
+
+.nav {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 3px solid black;
+    min-height: 55px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #c9f34c;
+    padding: 15px 20px;
+    font: 900 14px monospace;
+    border-right: 3px solid black;
+}
+
+.navlinks {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    font: 800 12px monospace;
+    text-transform: uppercase;
+}
+
+.navcontact {
+    display: flex;
+    align-items: center;
+    background: #8050f5;
+    color: white;
+    padding: 15px 20px;
+    border-left: 3px solid black;
+    font: 800 13px monospace;
+}
+
+/* HERO SECTION */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 3px solid black;
+}
+
+.gridbg {
+    background-color: white;
+    background-image:
+        linear-gradient(#0002 1px, transparent 1px),
+        linear-gradient(90deg, #0002 1px, transparent 1px);
+    background-size: 26px 26px;
+}
+
+.copy {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+}
+
+.tag {
+    background: #8050f5;
+    color: white;
+    font: 800 13px monospace;
+    padding: 8px 12px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5.5vw, 76px);
+    font-weight: 950;
+    line-height: 0.95;
+    letter-spacing: -3px;
+    text-transform: uppercase;
+}
+
+.copy p {
+    font: 15px/1.6 monospace;
+    max-width: 40ch;
+}
+
+/* BUTTONS */
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    color: black;
+    border: 2px solid black;
+    box-shadow: 4px 4px 0 black;
+    padding: 12px 17px;
+    font: 800 12px monospace;
+    text-transform: uppercase;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 black;
+}
+
+.lime {
+    background: #c9f34c;
+}
+
+.pink {
+    background: #fa77a4;
+}
+
+.purple {
+    background: #8050f5;
+    color: white;
+}
+
+/* SOCIAL LINKS */
+
+.socials {
+    display: flex;
+    gap: 8px;
+}
+
+.socials a {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 2px solid black;
+    background: white;
+    font: bold 14px monospace;
+}
+
+.socials a:hover {
+    background: #c9f34c;
+}
+
+.social-label {
+    font: 800 11px monospace;
+    margin-bottom: 7px;
+}
+
+/* PROFILE PHOTO */
+
+.visual {
+    position: relative;
+    min-height: 380px;
+    background: #fa77a4;
+    border-left: 3px solid black;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.portrait-wrap {
+    position: relative;
+    width: 57%;
+    height: 72%;
+    min-height: 260px;
+    background: #c9f34c;
+    border: 3px solid black;
+}
+
+.portrait {
+    position: absolute;
+    inset: 12px 12px 12px -14px;
+    border: 3px solid black;
+    background: #d583ad;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+}
+
+.monogram {
+    font-size: 100px;
+    font-weight: 900;
+    color: white;
+    text-shadow: 5px 5px black;
+}
+
+.codecard {
+    position: absolute;
+    right: -10%;
+    bottom: -8%;
+    background: #8050f5;
+    color: white;
+    border: 3px solid black;
+    box-shadow: 5px 5px black;
+    padding: 16px;
+    font: 13px/1.5 monospace;
+    z-index: 1;
+}
+
+/* SKILLS */
+
+.skills {
+    display: flex;
+    border-bottom: 3px solid black;
+}
+
+.section-label {
+    background: #8050f5;
+    color: white;
+    padding: 22px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+}
+
+.skill-list {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex: 1;
+    gap: 14px;
+    padding: 20px;
+    flex-wrap: wrap;
+    background: #f0efea;
+}
+
+.skill {
+    display: grid;
+    justify-items: center;
+    gap: 5px;
+    font: 700 11px monospace;
+}
+
+.skill b {
+    font: 900 24px Arial;
+}
+
+/* PROJECTS AND CERTIFICATIONS */
+
+.middle {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr;
+    border-bottom: 3px solid black;
+}
+
+.projects,
+.certs {
+    padding: 22px;
+}
+
+.projects h2,
+.certs h2 {
+    font-size: 19px;
+    margin-bottom: 15px;
+    font-weight: 950;
+}
+
+.project-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.arrows {
+    display: flex;
+    gap: 8px;
+}
+
+.arrows button {
+    padding: 5px 12px;
+    border: 2px solid black;
+    background: #fa77a4;
+    box-shadow: 3px 3px black;
+    font-size: 20px;
+}
+
+.project-card {
+    border: 3px solid black;
+    box-shadow: 5px 5px black;
+    background: white;
+}
+
+.art {
+    height: 230px;
+    background: #fa77a4;
+    border-bottom: 3px solid black;
+    padding: 15px;
+}
+
+.art-inner {
+    height: 100%;
+    border: 2px solid black;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #f6f0e5;
+}
+
+.art svg {
+    width: 100%;
+    height: 100%;
+}
+
+.project-info {
+    padding: 20px;
+}
+
+.project-info h3 {
+    margin-bottom: 10px;
+    font-size: 23px;
+    font-weight: 950;
+    text-transform: uppercase;
+}
+
+.desc {
+    font: 15px/1.6 monospace;
+}
+
+.chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 14px 0;
+}
+
+.chip {
+    border: 1.5px solid black;
+    padding: 4px 7px;
+    font: 700 11px monospace;
+}
+
+.dots {
+    text-align: center;
+    margin-top: 16px;
+}
+
+.dots button {
+    border: 1px solid black;
+    border-radius: 50%;
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    margin: 3px;
+    background: white;
+}
+
+.dots button.active {
+    background: black;
+}
+
+/* CERTIFICATIONS */
+
+.certs {
+    background: #c9f34c;
+    border-left: 3px solid black;
+}
+
+.cert {
+    border: 2px solid black;
+    background: #e9e9e9;
+    box-shadow: 4px 4px black;
+    min-height: 85px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 12px;
+    margin-bottom: 14px;
+    font-weight: 800;
+    font-size: 18px;
+}
+
+.certs .btn {
+    width: 100%;
+}
+
+/* EXPERIENCE */
+
+.bottom {
+    display: grid;
+    grid-template-columns: 1fr 2.5fr 1.45fr;
+    border-bottom: 3px solid black;
+}
+
+.experience-label {
+    background: #fa77a4;
+    color: black;
+}
+
+.timeline {
+    padding: 24px 20px;
+}
+
+.entry {
+    border-left: 2px solid black;
+    padding: 0 0 22px 22px;
+    position: relative;
+}
+
+.entry:before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 3px;
+    width: 10px;
+    height: 10px;
+    background: black;
+    border-radius: 50%;
+}
+
+.entry h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.entry p {
+    font: 12px/1.5 monospace;
+}
+
+.entry small {
+    font: 11px monospace;
+}
+
+/* CONTACT */
+
+.cta {
+    background-color: #8050f5;
+    color: white;
+    border-left: 3px solid black;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+    background-image:
+        linear-gradient(#0002 1px, transparent 1px),
+        linear-gradient(90deg, #0002 1px, transparent 1px);
+    background-size: 25px 25px;
+}
+
+.cta h2 {
+    font-size: clamp(22px, 3vw, 42px);
+    line-height: 1;
+    font-weight: 950;
+}
+
+/* FOOTER */
+
+.footer {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    min-height: 50px;
+}
+
+.footer .copyright {
+    font: 11px monospace;
+    padding: 12px;
+    text-align: center;
+    align-self: center;
+}
+
+.footer .socials {
+    padding: 8px;
+}
+
+/* POPUP */
+
+dialog {
+    border: 3px solid black;
+    box-shadow: 8px 8px black;
+    max-width: min(520px, 90vw);
+    padding: 25px;
+    background: white;
+    color: black;
+}
+
+dialog::backdrop {
+    background: #0008;
+}
+
+dialog h2 {
+    margin-bottom: 15px;
+}
+
+dialog p {
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+dialog .btn {
+    margin-top: 10px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 800px) {
+    .navlinks {
+        gap: 10px;
+        font-size: 10px;
+    }
+
+    .copy {
+        padding: 20px;
+    }
+
+    .middle {
+        grid-template-columns: 2fr 1fr;
+    }
+
+    .bottom {
+        grid-template-columns: 1fr 2fr;
+    }
+
+    .cta {
+        grid-column: 1 / -1;
+        border-left: 0;
+        border-top: 3px solid black;
+    }
+}
+
+@media (max-width: 600px) {
+    .page {
+        width: 96%;
+        margin: 8px auto;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+    }
+
+    .navlinks {
+        order: 3;
+        flex-basis: 100%;
+        padding: 10px;
+        border-top: 2px solid black;
+    }
+
+    .navcontact {
+        margin-left: auto;
+    }
+
+    .hero,
+    .middle,
+    .bottom {
+        grid-template-columns: 1fr;
+    }
+
+    .visual {
+        border-left: 0;
+        border-top: 3px solid black;
+        min-height: 320px;
+    }
+
+    .portrait-wrap {
+        height: 240px;
+        width: 52%;
+    }
+
+    .skills {
+        flex-direction: column;
+    }
+
+    .certs {
+        border-left: 0;
+        border-top: 3px solid black;
+    }
+
+    .footer {
+        flex-wrap: wrap;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+<!-- NAVIGATION -->
+
+<nav class="nav">
+    <a class="brand" href="#home">
+        &lt;/&gt; ANSHU DEV
+    </a>
+
+    <div class="navlinks">
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#certifications">Certifications</a>
+    </div>
+
+    <a class="navcontact" href="#contact">
+        CONTACT ME →
+    </a>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="copy gridbg">
+
+        <span class="tag">HEY, I'M ANSHU 👋</span>
+
+        <h1> Junior Software Developer</h1>
+
+        <p>
+            I build beautiful web applications and turn
+            ideas into impactful products with clean,
+            efficient code.
+        </p>
+
+        <div class="actions">
+            <a class="btn lime" href="#projects">
+                View my work ↗
+            </a>
+
+            <button class="btn" id="resume">
+                Download resume ↓
+            </button>
+        </div>
+
+        <div>
+            <div class="social-label">CONNECT WITH ME</div>
+
+            <div class="socials">
+                <a href="https://github.com/anshupokhrel"
+                   target="_blank">GH</a>
+
+                <a href="https://www.linkedin.com/in/anshu-pokhrel-b3552b306/"
+                   target="_blank">in</a>
+
+                <a href="https://www.instagram.com/anshupokharel12/"
+                   target="_blank">IG</a>
+
+                <a href="#contact">✉</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="visual">
+
+        <div class="portrait-wrap">
+
+            <div class="portrait">
+                <span class="monogram">A</span>
+                <img src="k.png"
+                     alt="Anshu's profile photo"
+                     onerror="this.style.display='none'">
+            </div>
+
+            <div class="codecard">
+                const developer = {<br>
+                &nbsp; name: 'Anshu',<br>
+                &nbsp; stack: 'React',<br>
+                &nbsp; passion: 'Building',<br>
+                &nbsp; status: 'Learning'<br>
+                };
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section class="skills" id="skills">
+
+    <div class="section-label">Skills →</div>
+
+    <div class="skill-list">
+        <div class="skill"><b>⚛</b>React</div>
+        <div class="skill"><b>TS</b>TypeScript</div>
+        <div class="skill"><b>JS</b>JavaScript</div>
+        <div class="skill"><b>▣</b>HTML/CSS</div>
+        <div class="skill"><b>◈</b>Figma</div>
+        <div class="skill"><b>◆</b>Git</div>
+    </div>
+
+</section>
+
+<!-- FEATURED PROJECTS -->
+
+<section class="middle">
+
+    <div class="projects" id="projects">
+
+        <h2>FEATURED PROJECTS</h2>
+
+        <div class="project-head">
+
+            <button class="btn" id="all">
+                View all projects →
+            </button>
+
+            <div class="arrows">
+                <button id="prev">‹</button>
+                <button id="next">›</button>
+            </div>
+
+        </div>
+
+        <article class="project-card">
+
+            <div class="art">
+                <div class="art-inner" id="art"></div>
+            </div>
+
+            <div class="project-info">
+
+                <h3 id="project-title"></h3>
+
+                <p class="desc" id="project-desc"></p>
+
+                <div class="chips" id="chips"></div>
+
+                <button class="btn" id="details">
+                    View details →
+                </button>
+
+            </div>
+
+        </article>
+
+        <div class="dots" id="dots"></div>
+
+    </div>
+
+    <!-- CERTIFICATIONS -->
+
+    <aside class="certs" id="certifications">
+
+        <h2>CERTIFICATIONS</h2>
+
+        <div class="cert">
+            AI Fundamentals<br>IBM
+        </div>
+
+        <div class="cert">
+            Great Learning<br>Robotics 
+        </div>
+
+        <div class="cert">
+            Web Development<br>Projects
+        </div>
+
+        <button class="btn" id="certmore">
+            View all certifications →
+        </button>
+
+    </aside>
+
+</section>
+
+<!-- EXPERIENCE -->
+
+<section class="bottom" id="experience">
+
+    <div class="section-label experience-label">
+        Experience →
+    </div>
+
+    <div class="timeline">
+
+        <div class="entry">
+            <h3>Computer Engineering Student</h3>
+            <small>IOE, Purwanchal Campus</small>
+            <p>
+                Building a foundation in software
+                engineering and computer science.
+            </p>
+        </div>
+
+        <div class="entry">
+            <h3>Web Development Projects</h3>
+            <p>
+                Developing responsive interfaces
+                and practical applications.
+            </p>
+        </div>
+
+        <div class="entry">
+            <h3>Space Apps Challenge</h3>
+            <p>
+                 Dummy nominee; collaborative
+                innovation and problem solving.
+            </p>
+        </div>
+
+        <button class="btn" id="fullresume">
+            View full resume →
+        </button>
+
+    </div>
+
+    <div class="cta" id="contact">
+
+        <h2>
+            LET'S BUILD SOMETHING AMAZING TOGETHER.
+        </h2>
+
+        <button class="btn" id="getcontact">
+            Get in touch →
+        </button>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <a class="brand" href="#home">
+        &lt;/&gt; ANSHU DEV
+    </a>
+
+    <div class="copyright">
+        © 2027 Anshu. All rights reserved.
+    </div>
+
+    <div class="socials">
+        <a href="https://github.com/anshupokhrel"
+           target="_blank">GH</a>
+
+        <a href="https://www.linkedin.com/in/anshu-pokhrel-b3552b306/"
+           target="_blank">in</a>
+    </div>
+
+</footer>
+
+</main>
+
+<!-- POPUP WINDOW -->
+
+<dialog id="modal">
+    <div id="modalbody"></div>
+    <button class="btn" id="close">Close ×</button>
+</dialog>
+
+<script>
+
+const projects = [
+    {
+        title: "Diabetes Detector",
+        desc: "A machine learning project exploring diabetes prediction.",
+        tags: ["Python", "Machine Learning", "Web App"],
+        symbol: "✚",
+        url: "https://github.com/anshupokhrel/ML-diabetes-detector-app"
+    },
+    {
+        title: "Pomodoro Timer",
+        desc: "A focused productivity timer for study sessions and breaks.",
+        tags: ["HTML", "CSS", "JavaScript"],
+        symbol: "◷"
+    },
+    {
+        title: "E-Commerce",
+        desc: "A responsive online store interface built with HTML and CSS.",
+        tags: ["HTML", "CSS", "UI Design"],
+        symbol: "▣"
+    },
+    {
+        title: "AI Portfolio Chatbot",
+        desc: "An interactive chatbot for a personal portfolio experience.",
+        tags: ["JavaScript", "AI", "Web"],
+        symbol: "✦"
+    }
+];
+
+let current = 0;
+
+const $ = id => document.getElementById(id);
+
+function render() {
+
+    const p = projects[current];
+
+    $("project-title").textContent = p.title;
+    $("project-desc").textContent = p.desc;
+
+    $("chips").innerHTML = p.tags.map(t =>
+        '<span class="chip">' + t + '</span>'
+    ).join("");
+
+    $("art").innerHTML = `
+        <svg viewBox="0 0 500 210"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <rect width="500" height="210"
+                  fill="#f5efe2"/>
+
+            <path d="M0 0H140L0 140Z"
+                  fill="#ff9b38"
+                  stroke="#111" stroke-width="8"/>
+
+            <path d="M0 180L180 0M350 210L500 60"
+                  stroke="#111" stroke-width="6"/>
+
+            <rect x="112" y="22"
+                  width="276" height="166"
+                  rx="12" fill="#6bb6df"
+                  stroke="#111" stroke-width="8"/>
+
+            <rect x="128" y="40"
+                  width="244" height="128"
+                  fill="#f9f4e9"
+                  stroke="#111" stroke-width="5"/>
+
+            <text x="250" y="137"
+                  text-anchor="middle"
+                  font-size="100"
+                  font-weight="bold"
+                  fill="#111">${p.symbol}</text>
+
+        </svg>
+    `;
+
+    $("dots").innerHTML = "";
+
+    projects.forEach((p, i) => {
+
+        const b = document.createElement("button");
+
+        b.className = i === current ? "active" : "";
+        b.setAttribute("aria-label", "Show " + p.title);
+
+        b.onclick = () => {
+            current = i;
+            render();
+        };
+
+        $("dots").append(b);
+    });
+}
+
+function show(title, body) {
+    $("modalbody").innerHTML =
+        "<h2>" + title + "</h2>" + body;
+
+    $("modal").showModal();
+}
+
+/* PROJECT CAROUSEL */
+
+$("prev").onclick = () => {
+    current = (current + projects.length - 1)
+              % projects.length;
+    render();
+};
+
+$("next").onclick = () => {
+    current = (current + 1) % projects.length;
+    render();
+};
+
+/* PROJECT DETAILS */
+
+$("details").onclick = () => {
+
+    const p = projects[current];
+
+    show(
+        p.title,
+        "<p>" + p.desc + "</p>" +
+        "<p>" + p.tags.join(" · ") + "</p>" +
+        (p.url
+            ? '<a class="btn lime" target="_blank" href="' +
+              p.url + '">Open repository ↗</a>'
+            : "")
+    );
+};
+
+/* ALL PROJECTS */
+
+$("all").onclick = () => {
+
+    show(
+        "All projects",
+        projects.map((p, i) =>
+            '<p><button class="btn" data-project="' +
+            i + '">' + p.title + ' →</button></p>'
+        ).join("")
+    );
+
+    document.querySelectorAll("[data-project]")
+        .forEach(b => {
+
+            b.onclick = () => {
+                current = Number(b.dataset.project);
+                render();
+                $("modal").close();
+            };
+
+        });
+};
+
+/* CERTIFICATIONS */
+
+$("certmore").onclick = () => {
+
+    show(
+        "Certifications",
+        "<p>AI Fundamentals — IBM</p>" +
+        "<p>Great Learning — Robotics</p>" +
+        "<p>Web development projects</p>"
+    );
+
+};
+
+/* RESUME */
+
+const resume =
+`ANSHU — SOFTWARE DEVELOPER
+
+Computer Engineering Student
+IOE Purwanchal Campus
+
+Skills:
+React, JavaScript, TypeScript, HTML,
+CSS, Figma, Git
+
+Projects:
+Diabetes Detector
+Pomodoro Timer
+E-Commerce
+AI Portfolio Chatbot
+
+Achievement:
+AI Fundamentals — IBM
+Great Learning — Robotics
+Space Apps Challenge — Dummy Nominee
+
+GitHub:
+https://github.com/anshupokhrel`;
+
+function download() {
+
+    const blob = new Blob(
+        [resume],
+        {type: "text/plain"}
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+
+    a.href = url;
+    a.download = "Anshu-Resume.txt";
+    a.click();
+
+    URL.revokeObjectURL(url);
+}
+
+$("resume").onclick = download;
+
+$("fullresume").onclick = () => {
+
+    show(
+        "Resume",
+        "<p>Computer Engineering Student</p>" +
+        "<p>IOE Purwanchal Campus</p>" +
+        "<p>Skills: React, JavaScript, TypeScript, HTML, CSS, Figma, Git.</p>" +
+        '<button class="btn lime" id="download">' +
+        'Download resume ↓</button>'
+    );
+
+    $("download").onclick = download;
+};
+
+/* CONTACT */
+
+$("getcontact").onclick = () => {
+
+    show(
+        "Let's connect",
+        '<p>Connect with me to discuss projects.</p>' +
+
+        '<a class="btn lime" target="_blank" ' +
+        'href="https://www.linkedin.com/in/anshu-pokhrel-b3552b306/">' +
+        'LinkedIn ↗</a> ' +
+
+        '<a class="btn" target="_blank" ' +
+        'href="https://github.com/anshupokhrel">' +
+        'GitHub ↗</a>'
+    );
+
+};
+
+$("close").onclick = () => $("modal").close();
+
+render();
+
+</script>
+
+</body>
+</html>
